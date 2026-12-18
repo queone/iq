@@ -17,6 +17,8 @@ func writeConfig(t *testing.T, text string) string {
 }
 
 func TestLoadMissingFileReturnsDefaultsWithoutWriting(t *testing.T) {
+	t.Parallel()
+
 	path := filepath.Join(t.TempDir(), "config.yaml")
 	cfg, err := LoadAt(path)
 	if err != nil {
@@ -46,6 +48,8 @@ tool_paths: [/tmp]
 `
 
 func TestV2MigratesToV3InMemory(t *testing.T) {
+	t.Parallel()
+
 	path := writeConfig(t, v2Config)
 	cfg, err := LoadAt(path)
 	if err != nil {
@@ -76,6 +80,8 @@ func TestV2MigratesToV3InMemory(t *testing.T) {
 }
 
 func TestV3RoundTripKeepsTemplateArgs(t *testing.T) {
+	t.Parallel()
+
 	path := filepath.Join(t.TempDir(), "config.yaml")
 	cfg := &Config{Model: "org/model", ContextWindow: 32768, ChatTemplateArgs: map[string]any{"zeta": 1, "enable_thinking": false}}
 	if err := SaveAt(path, cfg); err != nil {
@@ -102,6 +108,8 @@ func TestV3RoundTripKeepsTemplateArgs(t *testing.T) {
 }
 
 func TestFutureAndAncientVersionsError(t *testing.T) {
+	t.Parallel()
+
 	if _, err := LoadAt(writeConfig(t, "version: 4\nmodel: x\n")); err == nil || !strings.Contains(err.Error(), "upgrade iq") {
 		t.Errorf("v4: err = %v", err)
 	}

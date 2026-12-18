@@ -9,6 +9,7 @@ import (
 	"iq/internal/usage/usagetest"
 )
 
+//gavel:serial swaps os.Args, os.Stdout and os.Stderr through usagetest.RunCLI
 func TestHelpFlagsPrintIdenticalPages(t *testing.T) {
 	want, stderr := usagetest.RunCLI(t, programName, runCLI, "-h")
 	if stderr != "" {
@@ -25,6 +26,7 @@ func TestHelpFlagsPrintIdenticalPages(t *testing.T) {
 	}
 }
 
+//gavel:serial swaps os.Args, os.Stdout and os.Stderr through usagetest.RunCLI
 func TestHelpCommandRoutesToSubcommand(t *testing.T) {
 	want, _ := usagetest.RunCLI(t, programName, runCLI, "config", "show", "-h")
 	for _, args := range [][]string{{"help", "config", "show"}, {"-h", "config", "show"}, {"config", "show", "-?"}} {
@@ -38,6 +40,7 @@ func TestHelpCommandRoutesToSubcommand(t *testing.T) {
 	}
 }
 
+//gavel:serial swaps os.Args, os.Stdout and os.Stderr through usagetest.RunCLI
 func TestVersionFlagWorksOnEveryCommand(t *testing.T) {
 	want := programName + " v" + programVersion + "\n"
 	for _, args := range [][]string{{"-v"}, {"--version"}, {"version"}, {"ver"}, {"doc", "-v"}, {"config", "show", "--version"}} {
@@ -48,6 +51,7 @@ func TestVersionFlagWorksOnEveryCommand(t *testing.T) {
 	}
 }
 
+//gavel:serial swaps os.Stdout and sets cobra.EnableCommandSorting
 func TestEveryCommandPageSharesHeaderAndListsFlags(t *testing.T) {
 	root := newRootCmd()
 	header := strings.SplitN(usagetest.CaptureStdout(t, func() { root.Help() }), "\n", 4)[:3]

@@ -6,6 +6,8 @@ import (
 )
 
 func TestColorEnabled(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		tty  bool
@@ -31,6 +33,7 @@ func TestColorEnabled(t *testing.T) {
 	}
 }
 
+//gavel:serial sets the package variable enabled
 func TestHelpers(t *testing.T) {
 	tests := []struct {
 		name string
@@ -65,6 +68,7 @@ func TestHelpers(t *testing.T) {
 	}
 }
 
+//gavel:serial sets the package variable enabled
 func TestHelpersUseSprint(t *testing.T) {
 	previous := enabled
 	enabled = false

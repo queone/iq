@@ -17,6 +17,8 @@ func inferState(model string, port int) *sidecar.State {
 }
 
 func TestPiProviderIncludesConfiguredLimits(t *testing.T) {
+	t.Parallel()
+
 	cfg := &config.Config{Model: "org/model", ContextWindow: 32768, MaxTokens: 4096}
 	entry := piProvider(inferState("org/model", 27001), cfg)
 
@@ -43,6 +45,8 @@ func TestPiProviderIncludesConfiguredLimits(t *testing.T) {
 }
 
 func TestPiProviderOmitsUnsetLimits(t *testing.T) {
+	t.Parallel()
+
 	cfg := &config.Config{Model: "org/model"}
 	model := piProvider(inferState("org/model", 27001), cfg)["models"].([]any)[0].(map[string]any)
 	if len(model) != 2 {
@@ -51,6 +55,8 @@ func TestPiProviderOmitsUnsetLimits(t *testing.T) {
 }
 
 func TestPiProviderIgnoresLimitsOfAnotherModel(t *testing.T) {
+	t.Parallel()
+
 	cfg := &config.Config{Model: "org/configured", ContextWindow: 32768, MaxTokens: 2048}
 	model := piProvider(inferState("org/running", 27003), cfg)["models"].([]any)[0].(map[string]any)
 	if len(model) != 2 {
@@ -59,6 +65,8 @@ func TestPiProviderIgnoresLimitsOfAnotherModel(t *testing.T) {
 }
 
 func TestSelectInferStateRequiresExactlyOne(t *testing.T) {
+	t.Parallel()
+
 	embed := &sidecar.State{Tier: "embed", Model: "org/embed", Port: 27000}
 
 	if _, err := selectInferState([]*sidecar.State{embed}); err == nil || !strings.Contains(err.Error(), "iq start") {
@@ -111,6 +119,8 @@ func readProviders(t *testing.T, path string) (map[string]json.RawMessage, map[s
 }
 
 func TestMergePiProviderKeepsOtherKeysAndReplacesIQ(t *testing.T) {
+	t.Parallel()
+
 	path := filepath.Join(t.TempDir(), "models.json")
 	if err := os.WriteFile(path, []byte(existingPiConfig), 0644); err != nil {
 		t.Fatal(err)
@@ -142,6 +152,8 @@ func TestMergePiProviderKeepsOtherKeysAndReplacesIQ(t *testing.T) {
 }
 
 func TestMergePiProviderCreatesMissingFileAndDirectory(t *testing.T) {
+	t.Parallel()
+
 	path := filepath.Join(t.TempDir(), "nested", "agent", "models.json")
 	if err := mergePiProvider(path, piProvider(inferState("org/model", 27001), &config.Config{})); err != nil {
 		t.Fatalf("mergePiProvider: %v", err)
@@ -153,6 +165,8 @@ func TestMergePiProviderCreatesMissingFileAndDirectory(t *testing.T) {
 }
 
 func TestRunPiPrintsEntryByDefault(t *testing.T) {
+	t.Parallel()
+
 	var out bytes.Buffer
 	states := []*sidecar.State{inferState("org/model", 27001)}
 	if err := runPi(states, &config.Config{}, false, false, "", &out); err != nil {
@@ -168,6 +182,8 @@ func TestRunPiPrintsEntryByDefault(t *testing.T) {
 }
 
 func TestRunPiWithTwoSidecarsLeavesFileUntouched(t *testing.T) {
+	t.Parallel()
+
 	path := filepath.Join(t.TempDir(), "models.json")
 	if err := os.WriteFile(path, []byte(existingPiConfig), 0644); err != nil {
 		t.Fatal(err)
@@ -185,6 +201,8 @@ func TestRunPiWithTwoSidecarsLeavesFileUntouched(t *testing.T) {
 }
 
 func TestRunPiWithNoSidecarHintsStart(t *testing.T) {
+	t.Parallel()
+
 	var out bytes.Buffer
 	err := runPi(nil, &config.Config{}, true, false, filepath.Join(t.TempDir(), "models.json"), &out)
 	if err == nil || !strings.Contains(err.Error(), "iq start") {
@@ -193,6 +211,8 @@ func TestRunPiWithNoSidecarHintsStart(t *testing.T) {
 }
 
 func TestMergePiProviderRejectsMalformedFile(t *testing.T) {
+	t.Parallel()
+
 	path := filepath.Join(t.TempDir(), "models.json")
 	bad := "{not json"
 	if err := os.WriteFile(path, []byte(bad), 0644); err != nil {
@@ -211,6 +231,8 @@ func TestMergePiProviderRejectsMalformedFile(t *testing.T) {
 // ── -d / --default ────────────────────────────────────────────────────────────
 
 func TestSetPiDefaultKeepsOtherKeysAndCreatesFile(t *testing.T) {
+	t.Parallel()
+
 	dir := t.TempDir()
 	settings := filepath.Join(dir, "agent", "settings.json")
 	if err := setPiDefault(settings); err != nil {
@@ -233,6 +255,8 @@ func TestSetPiDefaultKeepsOtherKeysAndCreatesFile(t *testing.T) {
 }
 
 func TestSetPiDefaultRejectsMalformedFile(t *testing.T) {
+	t.Parallel()
+
 	path := filepath.Join(t.TempDir(), "settings.json")
 	if err := os.WriteFile(path, []byte("{nope"), 0644); err != nil {
 		t.Fatal(err)
@@ -243,6 +267,8 @@ func TestSetPiDefaultRejectsMalformedFile(t *testing.T) {
 }
 
 func TestRunPiDefaultImpliesWriteAndTargetsSiblingSettings(t *testing.T) {
+	t.Parallel()
+
 	dir := t.TempDir()
 	models := filepath.Join(dir, "models.json")
 	var out bytes.Buffer

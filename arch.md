@@ -56,8 +56,8 @@ iq runs one offline MLX model on Apple Silicon for pi. It answers three question
 ## Core Files
 
 - `AGENTS.md`: governance contract
-- `arch.md`: this document — system structure and durable decisions
-- `plan.md`: direction and ideas to explore
+- `arch.md`: this document — system structure, durable decisions, and product direction
+- `plan.md`: ideas to explore
 
 ## Major Components
 
@@ -134,6 +134,12 @@ chat_template_args: {enable_thinking: false}
 | `internal/sidecar/sidecar.go` | Sidecar state, lifecycle via `mlx_lm.server` (`InferArgs`), port allocation, orphan cleanup, venv discovery, VLM guard |
 | `internal/usage/usage.go` | Shared help-page renderer |
 | `internal/color/color.go` | Terminal colour helpers |
+
+## Product Direction
+
+iq runs one local MLX model for pi. `iq pick` reads unified memory and chooses the largest verified model in its embedded catalog that fits; `iq start` downloads it with `hf` when needed and runs it as a managed `mlx_lm.server` sidecar; `iq pi` writes the provider entry pi needs. Tool use, sessions, RAG, and web search belong to pi and its packages. Everything runs on-device with no cloud dependency and no data leaving the machine.
+
+The project was frozen on 2026-03-20 as a learning artifact and reopened on 2026-10-06 with this single purpose. The `lm` and `kb` binaries, the prompt pipeline, the cue library, the tool registry, the response cache, web search, the knowledge base, and the embed sidecar were removed; `arch.md` records what they did and why they went. Day-to-day AI-assisted development uses Claude Code with hosted models. Direction from here: keep `iq` building and installable, keep governance current, keep the catalog honest through verification runs, and take on only work that makes iq a better counterpart to pi. No new cloud code paths.
 
 ## History
 

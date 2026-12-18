@@ -18,6 +18,8 @@ func seedEntries(verified30B bool) []Entry {
 }
 
 func TestPickAcrossMemorySizes(t *testing.T) {
+	t.Parallel()
+
 	cases := []struct {
 		memGiB uint64
 		want   string
@@ -34,6 +36,8 @@ func TestPickAcrossMemorySizes(t *testing.T) {
 }
 
 func TestPickSkipsUnverifiedEntries(t *testing.T) {
+	t.Parallel()
+
 	got, err := Pick(32*gib, seedEntries(false))
 	if err != nil || got.ID != "medium" {
 		t.Fatalf("picked %v (err %v), want medium when large is unverified", got.ID, err)
@@ -41,6 +45,8 @@ func TestPickSkipsUnverifiedEntries(t *testing.T) {
 }
 
 func TestPickErrorNamesSmallestRequirement(t *testing.T) {
+	t.Parallel()
+
 	_, err := Pick(4*gib, seedEntries(true))
 	if err == nil {
 		t.Fatal("expected an error at 4 GiB")
@@ -51,6 +57,8 @@ func TestPickErrorNamesSmallestRequirement(t *testing.T) {
 }
 
 func TestCatalogParsesWithVerifiedQwen35Entries(t *testing.T) {
+	t.Parallel()
+
 	entries, err := Catalog()
 	if err != nil {
 		t.Fatal(err)
@@ -77,6 +85,7 @@ func TestCatalogParsesWithVerifiedQwen35Entries(t *testing.T) {
 	}
 }
 
+//gavel:serial sets HF_HUB_CACHE
 func TestSnapshotDirReturnsLatestSnapshot(t *testing.T) {
 	hub := t.TempDir()
 	t.Setenv("HF_HUB_CACHE", hub)

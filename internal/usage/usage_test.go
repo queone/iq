@@ -10,6 +10,8 @@ import (
 var testHeader = Header{Name: "tool", Version: "1.2.3", Description: "Do useful things", URL: "example.test/tool"}
 
 func TestRenderLayout(t *testing.T) {
+	t.Parallel()
+
 	var b strings.Builder
 	Render(&b, Page{
 		Header:       testHeader,
@@ -52,6 +54,8 @@ func TestRenderLayout(t *testing.T) {
 }
 
 func TestRenderOmitsEmptySections(t *testing.T) {
+	t.Parallel()
+
 	var b strings.Builder
 	Render(&b, Page{Header: testHeader, Synopsis: []string{"tool [options]"}})
 	got := b.String()
@@ -64,6 +68,8 @@ func TestRenderOmitsEmptySections(t *testing.T) {
 }
 
 func TestNormalizeArgs(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		in   []string
@@ -118,6 +124,7 @@ func newTestTree() *cobra.Command {
 	return root
 }
 
+//gavel:serial sets cobra.EnableCommandSorting through newTestTree
 func TestFromCommandRoot(t *testing.T) {
 	root := newTestTree()
 	page := FromCommand(root, testHeader)
@@ -157,6 +164,7 @@ func TestFromCommandRoot(t *testing.T) {
 	}
 }
 
+//gavel:serial sets cobra.EnableCommandSorting through newTestTree
 func TestFromCommandSubcommand(t *testing.T) {
 	root := newTestTree()
 	sub, _, err := root.Find([]string{"start"})
@@ -193,6 +201,7 @@ func execute(t *testing.T, root *cobra.Command, args ...string) (string, error) 
 	return out.String(), err
 }
 
+//gavel:serial sets cobra.EnableCommandSorting through newTestTree
 func TestInstallRoutesHelpAndVersion(t *testing.T) {
 	want, err := execute(t, newTestTree(), "-h")
 	if err != nil {
@@ -225,6 +234,8 @@ func TestInstallRoutesHelpAndVersion(t *testing.T) {
 }
 
 func TestRenderWrapsNoteParagraphs(t *testing.T) {
+	t.Parallel()
+
 	var b strings.Builder
 	long := strings.Repeat("word ", 20) + "end"
 	Render(&b, Page{Header: testHeader, Synopsis: []string{"tool"}, UsageNote: long + "\nsecond line"})

@@ -35,6 +35,8 @@ func writeTestState(t *testing.T, home, modelID string, port, pid int) {
 
 // TestNextAvailablePortSkipsDeadPIDs verifies that state files with dead PIDs
 // do not reserve ports — their ports are immediately reusable.
+//
+//gavel:serial sets HOME
 func TestNextAvailablePortSkipsDeadPIDs(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
@@ -56,6 +58,8 @@ func TestNextAvailablePortSkipsDeadPIDs(t *testing.T) {
 
 // TestNextAvailablePortRespectsLivePIDs verifies that a state file with a live
 // PID (the current process) does reserve its port.
+//
+//gavel:serial sets HOME
 func TestNextAvailablePortRespectsLivePIDs(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
@@ -75,6 +79,8 @@ func TestNextAvailablePortRespectsLivePIDs(t *testing.T) {
 
 // TestNextAvailablePortMixedStates verifies the combination: one live state
 // (blocks its port) and one dead state (does not block its port).
+//
+//gavel:serial sets HOME
 func TestNextAvailablePortMixedStates(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
@@ -95,6 +101,8 @@ func TestNextAvailablePortMixedStates(t *testing.T) {
 // ── InferArgs ─────────────────────────────────────────────────────────────────
 
 func TestInferArgsWithoutTemplateArgs(t *testing.T) {
+	t.Parallel()
+
 	got := InferArgs("/models/snap", 27001, "")
 	want := []string{"-m", "mlx_lm", "server", "--model", "/models/snap", "--port", "27001", "--host", "127.0.0.1"}
 	if !slices.Equal(got, want) {
@@ -103,6 +111,8 @@ func TestInferArgsWithoutTemplateArgs(t *testing.T) {
 }
 
 func TestInferArgsWithTemplateArgs(t *testing.T) {
+	t.Parallel()
+
 	got := InferArgs("/models/snap", 27002, `{"enable_thinking":false}`)
 	want := []string{"-m", "mlx_lm", "server", "--model", "/models/snap", "--port", "27002", "--host", "127.0.0.1", "--chat-template-args", `{"enable_thinking":false}`}
 	if !slices.Equal(got, want) {
@@ -122,6 +132,8 @@ func writeModelConfig(t *testing.T, cfg string) string {
 }
 
 func TestIsVisionModelAcceptsUnifiedTextConfig(t *testing.T) {
+	t.Parallel()
+
 	dir := writeModelConfig(t, `{"model_type":"qwen3_5","text_config":{"hidden_size":1},"vision_config":{"depth":1}}`)
 	if IsVisionModel(dir) {
 		t.Error("a unified checkpoint with text_config must not be refused")
@@ -129,6 +141,8 @@ func TestIsVisionModelAcceptsUnifiedTextConfig(t *testing.T) {
 }
 
 func TestIsVisionModelRefusesKnownTypesAndVisionOnlyKeys(t *testing.T) {
+	t.Parallel()
+
 	cases := map[string]string{
 		"known type with text_config": `{"model_type":"llava","text_config":{},"vision_config":{}}`,
 		"vision keys, no text_config": `{"model_type":"qwen2_5_vl","vision_config":{}}`,
@@ -142,6 +156,8 @@ func TestIsVisionModelRefusesKnownTypesAndVisionOnlyKeys(t *testing.T) {
 }
 
 func TestIsVisionModelAcceptsPlainTextAndUnreadableConfigs(t *testing.T) {
+	t.Parallel()
+
 	if IsVisionModel(writeModelConfig(t, `{"model_type":"qwen3","hidden_size":1}`)) {
 		t.Error("plain text model refused")
 	}
