@@ -3,6 +3,7 @@
 | Version | Summary |
 |---------|---------|
 | Unreleased | |
+| 0.22.2 | Update shared gavel files to v0.78.0 |
 | 0.22.1 | AC30 move iq from Govna to gavel v0.65.1 |
 | 0.22.0 | iq pi -d makes iq/default_model the startup model in pi |
 | 0.21.0 | Vision guard accepts unified Qwen3.5 checkpoints; Qwen3.5-9B verified in catalog |
