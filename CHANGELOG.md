@@ -3,6 +3,7 @@
 | Version | Summary |
 |---------|---------|
 | Unreleased | |
+| 0.22.3 | Update shared gavel files to v0.80.0 |
 | 0.22.2 | Update shared gavel files to v0.78.0 |
 | 0.22.1 | AC30 move iq from Govna to gavel v0.65.1 |
 | 0.22.0 | iq pi -d makes iq/default_model the startup model in pi |
