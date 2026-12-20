@@ -3,6 +3,7 @@
 | Version | Summary |
 |---------|---------|
 | Unreleased | |
+| 0.22.5 | Update shared gavel files to v0.85.0 |
 | 0.22.4 | Update shared gavel files to v0.81.1 |
 | 0.22.3 | Update shared gavel files to v0.80.0 |
 | 0.22.2 | Update shared gavel files to v0.78.0 |
