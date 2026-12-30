@@ -13,7 +13,7 @@ import (
 
 const (
 	programName    = "iq"
-	programVersion = "0.22.9"
+	programVersion = "0.22.10"
 	programURL     = "iq"
 	programSummary = "Run one local MLX model for pi"
 )
