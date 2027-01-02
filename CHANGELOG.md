@@ -3,6 +3,7 @@
 | Version | Summary |
 |---------|---------|
 | Unreleased | |
+| 0.22.13 | Update gavel to v0.102.0 |
 | 0.22.12 | Update gavel to v0.99.0 |
 | 0.22.11 | Update gavel to v0.98.0 |
 | 0.22.10 | Update gavel to v0.97.0 |

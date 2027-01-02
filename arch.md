@@ -57,7 +57,7 @@ iq runs one offline MLX model on Apple Silicon for pi. It answers three question
 
 - `AGENTS.md`: governance contract
 - `arch.md`: this document — system structure, durable decisions, and product direction
-- `plan.md`: ideas to explore
+- `backlog.md`: ideas to explore
 
 ## Major Components
 
